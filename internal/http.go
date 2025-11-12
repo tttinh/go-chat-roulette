@@ -42,19 +42,5 @@ func wsHandler(w http.ResponseWriter, r *http.Request) {
 		slog.Info("error upgrading", "error", err)
 		return
 	}
-	defer conn.Close()
-
-	for {
-		msgType, msg, err := conn.ReadMessage()
-		if err != nil {
-			slog.Error("Error on read", "error", err)
-			break
-		}
-
-		err = conn.WriteMessage(msgType, msg)
-		if err != nil {
-			slog.Error("Error on write", "error", err)
-			break
-		}
-	}
+	Match(conn)
 }
